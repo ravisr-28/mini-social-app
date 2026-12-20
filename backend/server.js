@@ -5,7 +5,11 @@ const mongoose = require('mongoose');
 
 const app = express();
 
-app.use(cors({ origin: (process.env.CLIENT_URL || '*').split(',') }));
+const allowedOrigins = (process.env.CLIENT_URL || "*")
+  .split(",")
+  .map((s) => s.trim().replace(/\/$/, ""));
+
+app.use(cors({ origin: allowedOrigins.includes("*") ? true : allowedOrigins }));
 app.use(express.json({ limit: '5mb' })); // images arrive as base64
 
 app.get('/', (_req, res) => res.send('Mini Social API is running'));
