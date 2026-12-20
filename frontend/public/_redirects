@@ -1,0 +1,2 @@
+/* SPA fallback so refreshing /login works on Netlify */
+/*    /index.html   200
