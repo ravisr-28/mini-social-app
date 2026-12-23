@@ -126,7 +126,11 @@ export default function Feed() {
 
         {error && <div className="error center">{error}</div>}
         {!loading && !posts.length && !error && <div className="muted center">No posts yet. Be the first!</div>}
-        {loading && <div className="muted center">Loading…</div>}
+        {loading && (
+          <div className="muted center">
+            {posts.length ? 'Loading…' : 'Waking up the server, the first load can take up to a minute…'}
+          </div>
+        )}
         {!hasMore && posts.length > 0 && <div className="muted center small">You're all caught up 🎉</div>}
         <div ref={sentinel} style={{ height: 1 }} />
       </main>
